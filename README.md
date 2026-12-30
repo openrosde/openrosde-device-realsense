@@ -36,7 +36,7 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
     ```shell
     bash ./BUILD-DOCKER-IMAGE.bash
     bash ./RUN-DOCKER-CONTAINER.bash
-    openrosde-reset-catkin-workspaces
+    openrosde-reset-ros-workspaces
     ```
 
 4. Start a camera in the container, with its serial number from `rs-enumerate-devices`:
@@ -51,8 +51,8 @@ A setup usually activates the device in its template and starts its launch file 
 
 | Path                                        | Content                                                                                                                      |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `docker/realsense-devel/Dockerfile`         | Docker layer `realsense-devel`, built on the image below it: `realsense2_camera` and `realsense2_description`.               |
-| `ros/realsense_catkin_ws/`                  | Catkin workspace with `openrosde_realsense_launch`, the launch file of one camera.                                           |
+| `docker/realsense-ros1-devel/Dockerfile`    | Docker layer `realsense-ros1-devel`, built on the image below it: `realsense2_camera` and `realsense2_description`.          |
+| `ros1/realsense_catkin_ws/`                 | Catkin workspace with `openrosde_realsense_launch`, the launch file of one camera.                                           |
 | `ci/check-in-container.bash`                | Check of the device, which the CI runs in the container of a setup with no network.                                          |
 | `docs/realsense.md`                         | Documentation of the device.                                                                                                 |
 | `.github/workflows/test-with-openrosde.yml` | Workflow that tests this device with the core of OpenRoSDE, as [Continuous Integration](#-continuous-integration) describes. |
@@ -63,21 +63,21 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 
 ## 📖 Documentation
 
-| Document                                                                                         | Description                                                                            |
-| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| [RealSense Cameras](docs/realsense.md)                                                           | Configuration, serial numbers, one and several cameras, USB controllers, and TF frames |
-| [`openrosde_realsense_launch`](ros/realsense_catkin_ws/src/openrosde_realsense_launch/README.md) | Launch file and its arguments                                                          |
-| [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)               | Full setup guide of the core of OpenRoSDE                                              |
-| [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md)                 | How OpenRoSDE finds the files of a cloned extension and tests it                       |
+| Document                                                                                          | Description                                                                            |
+| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [RealSense Cameras](docs/realsense.md)                                                            | Configuration, serial numbers, one and several cameras, USB controllers, and TF frames |
+| [`openrosde_realsense_launch`](ros1/realsense_catkin_ws/src/openrosde_realsense_launch/README.md) | Launch file and its arguments                                                          |
+| [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)                | Full setup guide of the core of OpenRoSDE                                              |
+| [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md)                  | How OpenRoSDE finds the files of a cloned extension and tests it                       |
 
 ## 🧪 Continuous Integration
 
 `.github/workflows/test-with-openrosde.yml` runs on every push to `dev` or `main`, on every pull request, and by hand (`workflow_dispatch`).
 It calls the reusable workflow `extension.yml` of the core, `openrosde/openrosde/.github/workflows/extension.yml@dev` with `core-ref: dev`, which publishes nothing:
 
-- It checks out the core on `dev` and clones the public extensions that `gitlab-ci/extensions.repos` of the core pins, then checks out the commit under test into `extensions/openrosde-device-realsense/`, so that a pull request from a fork is tested too.
-- No setup of the core lists this device, and the core does not pin devices in `gitlab-ci/extensions.repos`, so the workflow passes `extra-extensions: openrosde-device-realsense`, which adds the device to every setup.
-- It passes `setups: ur5e`, so that this device of ROS 1 is tested on the setup `ur5e` alone and never built on a setup of ROS 2.
+- It checks out the core on `dev` and clones the public extensions that `ci/extensions.repos` of the core pins, then checks out the commit under test into `extensions/openrosde-device-realsense/`, so that a pull request from a fork is tested too.
+- No setup of the core lists this device, and the core does not pin devices in `ci/extensions.repos`, so the workflow passes `extra-extensions: openrosde-device-realsense`, which adds the device to every setup.
+- It passes `setups: ur5e-ros1`, so that this device of ROS 1 is tested on the setup `ur5e-ros1` alone and never built on a setup of ROS 2.
 - It builds the image of the UR5e locally on the published images of the core, then the Docker layer and the Catkin workspace of this device.
 - It checks every launch entry point of the panes of the setup and runs `ci/check-in-container.bash` of this device in a container with no network.
 - It also checks that no script of the CI can move a robot, and that the meshes of the workspaces convert into valid GLB files.
