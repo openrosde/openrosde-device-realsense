@@ -2,6 +2,9 @@
 
 Documentation of the RealSense device of OpenRoSDE, which packages the `realsense2_camera` driver of [`realsense-ros`](https://github.com/realsenseai/realsense-ros) for the RealSense depth cameras, such as the D435 and the D435i.
 
+> [!WARNING]
+> **On ROS 2, this device has only started its driver without a camera, and never with a real RealSense camera.**
+
 ## 🔗 External Resources
 
 - RealSense depth cameras: [https://realsenseai.com/](https://realsenseai.com/)
@@ -51,14 +54,14 @@ ros2 launch openrosde_realsense_launch realsense_camera.launch.xml camera:=wrist
 
 ## 🎥 Several Cameras
 
-Start the launch file once for each camera, with a different name and serial number each time, as here on ROS 1:
+Start the launch file once for each camera, with a different name and serial number each time, as here on ROS 1, or with `ros2 launch` and `realsense_camera.launch.xml` on ROS 2:
 
 ```shell
 roslaunch openrosde_realsense_launch realsense_camera.launch camera:=wrist_camera serial_no:=<wrist-serial-number>
 roslaunch openrosde_realsense_launch realsense_camera.launch camera:=external_camera serial_no:=<external-serial-number>
 ```
 
-A setup usually wraps these in a launch file of its own, which reads the serial numbers from its environment template and includes `realsense_camera.launch` once for each camera.
+A setup usually wraps these in a launch file of its own, which reads the serial numbers from its environment template and includes `realsense_camera.launch`, or `realsense_camera.launch.xml`, once for each camera.
 
 > [!WARNING]
 > Connect two cameras to two different USB host controllers of the Ubuntu development machine, never to two ports of the same controller.

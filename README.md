@@ -18,6 +18,9 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------- |
 | RealSense depth cameras that `realsense2_camera` supports, such as the D435 and the D435i | `realsense2_camera` of [`realsense-ros`](https://github.com/realsenseai/realsense-ros) | [docs/realsense.md](docs/realsense.md) |
 
+> [!WARNING]
+> **On ROS 2, this device has only started its driver without a camera, and never with a real RealSense camera.**
+
 ## 🚀 Quick Start
 
 1. Clone the device into `extensions/` of OpenRoSDE:
