@@ -56,7 +56,7 @@ A setup usually activates the device in its template and starts its launch file 
 | `docker/realsense-ros1-devel/Dockerfile`    | Docker layer `realsense-ros1-devel`, built on the image below it: `realsense2_camera` and `realsense2_description`.          |
 | `docker/realsense-ros2-devel/Dockerfile`    | The same layer on ROS 2, `realsense-ros2-devel`, with the tools of the RealSense SDK.                                        |
 | `ros1/realsense_catkin_ws/`                 | Catkin workspace with `openrosde_realsense_launch`, the launch file of one camera.                                           |
-| `ros2/realsense_colcon_ws/`                 | colcon workspace with the package of the same name for ROS 2.                                                                |
+| `ros2/realsense_colcon_ws/`                 | Colcon workspace with the package of the same name for ROS 2.                                                                |
 | `ci/check-in-container.bash`                | Check of the device, which the CI runs in the container of a setup with no network.                                          |
 | `ci/allowed-simulation-launches.txt`        | Launch file that the check may start, which the core reads.                                                                  |
 | `docs/realsense.md`                         | Documentation of the device.                                                                                                 |
@@ -75,6 +75,7 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 | [`openrosde_realsense_launch` on ROS 2](ros2/realsense_colcon_ws/src/openrosde_realsense_launch/README.md) | The same launch file on ROS 2, with what differs                                       |
 | [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)                         | Full setup guide of the core of OpenRoSDE                                              |
 | [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md)                           | How OpenRoSDE finds the files of a cloned extension and tests it                       |
+| [ROS 2](https://github.com/openrosde/openrosde/blob/dev/docs/ros2.md)                                      | How OpenRoSDE runs a platform on ROS 2 beside those on ROS 1                           |
 
 ## 🧪 Continuous Integration
 
