@@ -5,10 +5,10 @@ Instructions for AI agents and people working on this repository, the device of 
 ## Repository Overview
 
 This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-device-realsense/` of the core, and names in `OPENROSDE_ROBOT_EXTENSIONS`.
-It holds one upstream driver on ROS 1 Noetic, names no robot, and declares no `tmux` pane.
+It holds one upstream driver on ROS 1 Noetic and on ROS 2 Lyrical, names no robot, and declares no `tmux` pane.
 
-- `docker/realsense-ros1-devel/Dockerfile`: The image layer of the driver.
-- `ros1/realsense_catkin_ws/src/openrosde_realsense_launch/`: The launch package, whose launch file takes the name and the serial number of a camera.
+- `docker/realsense-ros1-devel/Dockerfile` and `docker/realsense-ros2-devel/Dockerfile`: The image layer of the driver on each ROS.
+- `ros1/realsense_catkin_ws/src/openrosde_realsense_launch/` and `ros2/realsense_colcon_ws/src/openrosde_realsense_launch/`: The launch package on each ROS, with the same arguments and the same names of topics, whose launch file takes the name and the serial number of a camera.
 - `docs/realsense.md`: The guide of the device.
 - `ci/check-in-container.bash`: The check that the CI runs inside the container.
 

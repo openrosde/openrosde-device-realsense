@@ -16,7 +16,8 @@ Activate the device in `.env.custom`, or in the template of a setup, beside the 
 OPENROSDE_ROBOT_EXTENSIONS="openrosde-device-realsense"
 ```
 
-The Docker layer of the device installs `ros-noetic-realsense2-camera` and `ros-noetic-realsense2-description` from the ROS repositories.
+The Docker layer of the device installs `realsense2_camera` and `realsense2_description` from the ROS repositories, for ROS 1 Noetic or for ROS 2 Lyrical.
+OpenRoSDE picks the layer and the workspace of the ROS of the platform, so the setting above is the same on both.
 The container of OpenRoSDE already sees every USB device of the Ubuntu development machine, so the device needs no Docker Compose overlay.
 
 ## 🔢 Serial Numbers
@@ -28,26 +29,29 @@ The device holds no serial number: each launch takes the serial number of its ca
 rs-enumerate-devices --short
 ```
 
-It comes with the RealSense SDK tools (`librealsense2-utils`) on the Ubuntu development machine, while the Docker layer installs the libraries of the ROS distribution without these tools.
-Inside the container, the driver logs the serial number of every camera it finds when it starts without `serial_no`, as `Device with serial number <serial-number> was found.`
+On ROS 2, the command is in the container.
+On ROS 1, the Docker layer installs the libraries of the ROS distribution without the tools of the SDK, so run the command on the Ubuntu development machine, where it comes with `librealsense2-utils`.
+On both, the driver also logs the serial number of every camera it finds when it starts without `serial_no`, as `Device with serial number <serial-number> was found.`
 
 ## 📷 One Camera
 
-To start one camera by its name and its serial number, with point cloud generation:
+To start one camera by its name and its serial number, with point cloud generation, on ROS 1 or on ROS 2:
 
 ```shell
 roslaunch openrosde_realsense_launch realsense_camera.launch camera:=wrist_camera serial_no:=<serial-number>
+ros2 launch openrosde_realsense_launch realsense_camera.launch.xml camera:=wrist_camera serial_no:=<serial-number>
 ```
 
 - `camera` names the topics and the frames of the camera, such as `/wrist_camera/color/image_raw` and `wrist_camera_link`, so give the camera the name it has in the robot description.
 - `serial_no` selects the camera, and an empty serial number connects to any available camera.
 - `filters` defaults to `pointcloud`, which publishes `/<camera>/depth/color/points`.
 - `color_width`, `color_height`, `color_fps`, `depth_width`, `depth_height`, and `depth_fps` default to `-1`, the default profile of the camera, and lower values cut the USB, CPU, and network load, such as `color_width:=640 color_height:=480 color_fps:=15`.
+- The three values of a stream go together on ROS 2, whose driver keeps the default profile when one of them is missing or names a profile that the camera does not have.
 - `align_depth:=true` also publishes the depth aligned to the color image on `/<camera>/aligned_depth_to_color/image_raw`.
 
 ## 🎥 Several Cameras
 
-Start the launch file once for each camera, with a different name and serial number each time:
+Start the launch file once for each camera, with a different name and serial number each time, as here on ROS 1:
 
 ```shell
 roslaunch openrosde_realsense_launch realsense_camera.launch camera:=wrist_camera serial_no:=<wrist-serial-number>
@@ -76,6 +80,6 @@ The launch files of the device are in the package `openrosde_realsense_launch`:
 
 | Launch File | Description |
 | --- | --- |
-| `realsense_camera.launch` | One RealSense camera by its name and its serial number, with the point cloud filter on |
+| `realsense_camera.launch`, or `realsense_camera.launch.xml` on ROS 2 | One RealSense camera by its name and its serial number, with the point cloud filter on |
 
 A device ships no `tmux` panes, so the setup that activates it starts this launch file from its own panes.
