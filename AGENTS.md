@@ -7,8 +7,8 @@ Instructions for AI agents and people working on this repository, the device of 
 This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-device-realsense/` of the core, and names in `OPENROSDE_ROBOT_EXTENSIONS`.
 It holds one upstream driver on ROS 1 Noetic, names no robot, and declares no `tmux` pane.
 
-- `docker/realsense-devel/Dockerfile`: The image layer of the driver.
-- `ros/realsense_catkin_ws/src/openrosde_realsense_launch/`: The launch package, whose launch file takes the name and the serial number of a camera.
+- `docker/realsense-ros1-devel/Dockerfile`: The image layer of the driver.
+- `ros1/realsense_catkin_ws/src/openrosde_realsense_launch/`: The launch package, whose launch file takes the name and the serial number of a camera.
 - `docs/realsense.md`: The guide of the device.
 - `ci/check-in-container.bash`: The check that the CI runs inside the container.
 
@@ -102,5 +102,5 @@ Another section of this file can add to these rules or name an exception, and th
 ## Checking Commands
 
 - The workflow `test-with-openrosde.yml` tests every pull request with `dev` of the core on the setup of the UR5e, and publishes nothing.
-- Check that no script of `ci/` can move a robot with `bash ./gitlab-ci/check-no-motion.bash extensions/openrosde-device-realsense/ci`, run from the core that holds this clone in `extensions/`.
+- Check that no script of `ci/` can move a robot with `bash ./ci/check-no-motion.bash extensions/openrosde-device-realsense/ci`, run from the core that holds this clone in `extensions/`.
 - Build the images and the workspaces on the Ubuntu development machine, as the Quick Start of `README.md` describes, or leave the full build to the CI and say so.
