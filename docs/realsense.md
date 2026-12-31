@@ -3,7 +3,7 @@
 Documentation of the RealSense device of OpenRoSDE, which packages the `realsense2_camera` driver of [`realsense-ros`](https://github.com/realsenseai/realsense-ros) for the RealSense depth cameras, such as the D435 and the D435i.
 
 > [!WARNING]
-> **On ROS 2, this device has only started its driver without a camera, and never with a real RealSense camera.**
+> **On ROS 2, this device has only streamed one real D435i, and never two cameras together nor another model.**
 
 ## 🔗 External Resources
 
@@ -21,6 +21,7 @@ OPENROSDE_ROBOT_EXTENSIONS="openrosde-device-realsense"
 
 The Docker layer of the device installs `realsense2_camera` and `realsense2_description` from the ROS repositories, for ROS 1 Noetic or for ROS 2 Lyrical.
 OpenRoSDE picks the layer and the workspace of the ROS of the platform, so the setting above is the same on both.
+On ROS 2, the layer builds `realsense2_camera` `4.59.2` again with a [correction of its maker](https://github.com/realsenseai/realsense-ros/pull/3607), since the released package starts no camera with the current `rclcpp` of Lyrical, until the ROS repositories hold `4.59.3` or later.
 The container of OpenRoSDE already sees every USB device of the Ubuntu development machine, so the device needs no Docker Compose overlay.
 
 ## 🔢 Serial Numbers
@@ -71,6 +72,15 @@ A setup usually wraps these in a launch file of its own, which reads the serial 
 > ```shell
 > for d in /sys/bus/usb/devices/*; do if [ "$(cat ${d}/idVendor 2>/dev/null)" = 8086 ]; then echo "$(cat ${d}/product): $(basename $(dirname $(readlink -f /sys/bus/usb/devices/usb$(cat ${d}/busnum))))"; fi; done
 > ```
+
+## 🔄 Between ROS 1 & ROS 2
+
+The driver of ROS 1 talks to the camera over USB and takes it from the video driver of the Linux kernel, through which the driver of ROS 2 finds it.
+A driver of ROS 1 that stops cleanly, as with `Ctrl+C`, gives the camera back, while a driver that was killed, such as with its container, keeps it, and `/dev/video*` stays empty.
+The launch file of ROS 2 therefore starts the driver through `attach_camera_driver.py`, which first gives back every RealSense camera that no driver holds, so nobody has to connect the camera again.
+The driver then resets the camera before it streams, which takes about six seconds more, and only after such a kill.
+
+On ROS 2, read the images and the point clouds with the `reliable` quality of service, since a `best effort` reader loses most of these large messages while several streams run together.
 
 ## 🌳 TF Frames
 

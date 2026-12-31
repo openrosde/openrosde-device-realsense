@@ -25,7 +25,7 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 | RealSense depth cameras that `realsense2_camera` supports, such as the D435 and the D435i | `realsense2_camera` of [`realsense-ros`](https://github.com/realsenseai/realsense-ros) | [docs/realsense.md](docs/realsense.md) |
 
 > [!WARNING]
-> **On ROS 2, this device has only started its driver without a camera, and never with a real RealSense camera.**
+> **On ROS 2, this device has only streamed one real D435i, and never two cameras together nor another model.**
 
 ## 🚀 Quick Start
 
@@ -64,6 +64,7 @@ A setup usually activates the device in its template and starts its launch file 
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `docker/realsense-ros1-devel/Dockerfile`    | Docker layer `realsense-ros1-devel`, built on the image below it: `realsense2_camera` and `realsense2_description`.          |
 | `docker/realsense-ros2-devel/Dockerfile`    | The same layer on ROS 2, `realsense-ros2-devel`, with the tools of the RealSense SDK.                                        |
+| `docker/realsense-ros2-devel/patches/`      | Correction of `realsense2_camera` by its maker, which the layer builds until the ROS repositories hold it.                   |
 | `ros1/realsense_catkin_ws/`                 | Catkin workspace with `openrosde_realsense_launch`, the launch file of one camera.                                           |
 | `ros2/realsense_colcon_ws/`                 | Colcon workspace with the package of the same name for ROS 2.                                                                |
 | `ci/check-in-container.bash`                | Check of the device, which the CI runs in the container of a setup with no network.                                          |
@@ -144,7 +145,7 @@ See [`LICENSE`](LICENSE) for the license, and [`NOTICE`](NOTICE) for the MIT not
 
 ## 📜 Third-Party Software
 
-This repository holds no third-party code.
+This repository holds no third-party code apart from the lines that its patch quotes.
 The Docker layers bring the third-party software below, each under its own license, as [`NOTICE`](NOTICE) records.
 
 | Component                                                                                                       | Source                                                       | License            |

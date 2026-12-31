@@ -34,7 +34,8 @@
   <!-- 'robot_state_publisher' already provides the static camera transforms when the robot description holds the camera. -->
 
   <!-- The namespace is the root, since the driver starts in the namespace '/camera' when it is given none. -->
-  <node pkg="realsense2_camera" exec="realsense2_camera_node" name="$(var camera)" namespace="/" output="screen">
+  <!-- 'attach_camera_driver.py' runs before the driver and gives back to the kernel the cameras that a killed driver of ROS 1 kept, which the driver of ROS 2 would not find. -->
+  <node pkg="realsense2_camera" exec="realsense2_camera_node" name="$(var camera)" namespace="/" output="screen" launch-prefix="$(find-pkg-prefix openrosde_realsense_launch)/lib/openrosde_realsense_launch/attach_camera_driver.py">
     <param name="camera_name" value="$(var camera)" type="str" />
     <!-- The driver removes the leading underscore, which upstream asks for so that a serial number stays a text. -->
     <param name="serial_no" value="_$(var serial_no)" type="str" />

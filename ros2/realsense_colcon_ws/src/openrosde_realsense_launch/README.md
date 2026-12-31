@@ -25,4 +25,5 @@ On ROS 2, these points differ:
 - The launch file starts the driver itself, as the node `/<camera>`, so that the topics keep their names of ROS 1, such as `/<camera>/color/image_raw`, where the upstream launch file adds a namespace before them.
 - `filters` turns on the point cloud alone, and an empty value turns it off.
 - The width, the height, and the frame rate of a stream go together, since the driver keeps the default profile when one of them is missing.
+- The launch file starts the driver through `attach_camera_driver.py`, which first gives back to the kernel every camera that a killed driver of ROS 1 kept, since the driver of ROS 2 would not find it.
 - Every other parameter of the driver keeps its upstream default, and `ros2 param` changes it while the camera runs.
