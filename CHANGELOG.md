@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-31
+
+Version 4 of the RealSense cameras runs on ROS 2 beside ROS 1.
+It goes with the core 4.0 of OpenRoSDE.
+On ROS 2 it is experimental, and has streamed one real D435i, never two cameras together nor another model.
+
 ### Added
 
 - The RealSense cameras run on ROS 2 Lyrical, with the arguments, the topics, and the frames of ROS 1 (#5).
@@ -25,5 +31,6 @@ It goes with the core 3.1 of OpenRoSDE.
 
 - The RealSense depth cameras run on ROS 1 Noetic, with a launch file that starts one camera by its name and its serial number.
 
-[Unreleased]: https://github.com/openrosde/openrosde-device-realsense/compare/v3.1.0...dev
+[Unreleased]: https://github.com/openrosde/openrosde-device-realsense/compare/v4.0.0...dev
+[4.0.0]: https://github.com/openrosde/openrosde-device-realsense/compare/v3.1.0...v4.0.0
 [3.1.0]: https://github.com/openrosde/openrosde-device-realsense/releases/tag/v3.1.0
