@@ -16,4 +16,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - **Breaking:** The parts for ROS 1 end with `ros1`, beside those for ROS 2, which end with `ros2` (#5).
   Migration: update the core and this repository together, and name the parts by their new names in a setup of your own.
 
-[Unreleased]: https://github.com/openrosde/openrosde-device-realsense/commits/dev
+## [3.1.0] - 2026-12-31
+
+The first version of the RealSense cameras in their own repository.
+It goes with the core 3.1 of OpenRoSDE.
+
+### Added
+
+- The RealSense depth cameras run on ROS 1 Noetic, with a launch file that starts one camera by its name and its serial number.
+
+[Unreleased]: https://github.com/openrosde/openrosde-device-realsense/compare/v3.1.0...dev
+[3.1.0]: https://github.com/openrosde/openrosde-device-realsense/releases/tag/v3.1.0
