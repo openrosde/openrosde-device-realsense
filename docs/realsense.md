@@ -3,7 +3,7 @@
 Documentation of the RealSense device of OpenRoSDE, which packages the `realsense2_camera` driver of [`realsense-ros`](https://github.com/realsenseai/realsense-ros) for the RealSense depth cameras, such as the D435 and the D435i.
 
 > [!WARNING]
-> **On ROS 2, this device has only streamed one real D435i, and never two cameras together nor another model.**
+> **On ROS 2, this device is experimental: it has only streamed one real D435i, and never two cameras together nor another model.**
 
 ## 🔗 External Resources
 
