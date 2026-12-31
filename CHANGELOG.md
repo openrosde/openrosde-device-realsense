@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The check on ROS 2 no longer reports a running driver as one that does not start (#12).
+
 ## [4.0.0] - 2026-12-31
 
 Version 4 of the RealSense cameras runs on ROS 2 beside ROS 1.
