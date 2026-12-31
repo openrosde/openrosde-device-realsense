@@ -36,5 +36,5 @@ Third-Party Components
 ----------------------
 
 realsense2_camera, realsense2_description, and librealsense2
-  Installed by 'docker/realsense-devel/Dockerfile' from the ROS repositories, never held in this repository.
+  Installed by 'docker/realsense-ros1-devel/Dockerfile' and 'docker/realsense-ros2-devel/Dockerfile' from the ROS repositories, never held in this repository.
   License: Apache License 2.0, Copyright Intel Corporation and the other authors of realsense-ros and librealsense.

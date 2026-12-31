@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<launch>
+
+  <!-- https://github.com/realsenseai/realsense-ros -->
+  <!-- Upstream default: $(find-pkg-share realsense2_camera)/launch/rs_launch.py -->
+  <!-- This launch file starts the driver itself rather than including the upstream one, so that a camera keeps the names of its topics on ROS 1, without the namespace that upstream adds. -->
+
+  <!-- Name of the camera, which starts its topics ('/<camera>/color/image_raw') and its frames ('<camera>_link'). -->
+  <!-- Give it the name of the camera in the robot description, so that the frames of the driver match those of the URDF ('<camera>_*_optical_frame'). -->
+  <arg name="camera" default="camera" />
+
+  <!-- Serial number of the camera, which 'rs-enumerate-devices' lists for every connected camera. -->
+  <!-- An empty serial number means the driver will connect to any available camera, so give one to each camera when several are connected. -->
+  <arg name="serial_no" default="" />
+
+  <!-- Enable the pointcloud filter, the one filter that this argument names on ROS 2, while an empty value enables none. -->
+  <arg name="filters" default="pointcloud" />
+
+  <!-- Stream profiles, '-1' keeping the default profile of the camera. -->
+  <!-- Lower values cut the USB, CPU, and network load, e.g. 'color_width:=640 color_height:=480 color_fps:=15'. -->
+  <!-- Give the three values of a stream together, since the driver of ROS 2 keeps the default profile when one of them is missing. -->
+  <arg name="color_width" default="-1" />
+  <arg name="color_height" default="-1" />
+  <arg name="color_fps" default="-1" />
+  <arg name="depth_width" default="-1" />
+  <arg name="depth_height" default="-1" />
+  <arg name="depth_fps" default="-1" />
+
+  <!-- Also publish the depth aligned to the color image on '/<camera>/aligned_depth_to_color/image_raw', 'false' upstream. -->
+  <arg name="align_depth" default="false" />
+
+  <!-- TF publishing from the driver is left at the upstream default. -->
+  <!-- 'robot_state_publisher' already provides the static camera transforms when the robot description holds the camera. -->
+
+  <!-- The namespace is the root, since the driver starts in the namespace '/camera' when it is given none. -->
+  <!-- 'attach_camera_driver.py' runs before the driver and gives back to the kernel the cameras that a killed driver of ROS 1 kept, which the driver of ROS 2 would not find. -->
+  <node pkg="realsense2_camera" exec="realsense2_camera_node" name="$(var camera)" namespace="/" output="screen" launch-prefix="$(find-pkg-prefix openrosde_realsense_launch)/lib/openrosde_realsense_launch/attach_camera_driver.py">
+    <param name="camera_name" value="$(var camera)" type="str" />
+    <!-- The driver removes the leading underscore, which upstream asks for so that a serial number stays a text. -->
+    <param name="serial_no" value="_$(var serial_no)" type="str" />
+    <param name="pointcloud.enable" value="$(eval '\'pointcloud\' in \'$(var filters)\'.split(\',\')')" type="bool" />
+    <param name="rgb_camera.color_profile" value="$(eval '\'%d,%d,%d\' % tuple(max(int(value), 0) for value in ($(var color_width), $(var color_height), $(var color_fps)))')" type="str" />
+    <param name="depth_module.depth_profile" value="$(eval '\'%d,%d,%d\' % tuple(max(int(value), 0) for value in ($(var depth_width), $(var depth_height), $(var depth_fps)))')" type="str" />
+    <param name="align_depth.enable" value="$(var align_depth)" type="bool" />
+  </node>
+
+</launch>
