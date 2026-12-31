@@ -47,7 +47,7 @@ function openrosde-realsense-check-ros1 () {
 
 # Check the device on ROS 2: start the driver for the test camera, whose serial number matches no camera, then check its name and the parameters that the launch file gave it.
 function openrosde-realsense-check-ros2 () {
-  local OPENROSDE_REALSENSE_LOG_FILE OPENROSDE_REALSENSE_LAUNCH_PID OPENROSDE_REALSENSE_DRIVER_PID OPENROSDE_REALSENSE_PARAMETERS OPENROSDE_REALSENSE_PARAMETER OPENROSDE_REALSENSE_WAITED_SECONDS
+  local OPENROSDE_REALSENSE_LOG_FILE OPENROSDE_REALSENSE_LAUNCH_PID OPENROSDE_REALSENSE_DRIVER_PID OPENROSDE_REALSENSE_PARAMETERS OPENROSDE_REALSENSE_PARAMETER OPENROSDE_REALSENSE_WAITED_SECONDS OPENROSDE_REALSENSE_NODE_FOUND
   export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
   export ROS_DOMAIN_ID=77
   unset ROS_STATIC_PEERS
@@ -60,14 +60,19 @@ function openrosde-realsense-check-ros2 () {
   fi
 
   # Start the driver in a process group of its own, wait until its node answers, and read the parameters that it received.
+  # Keep the first answer, since every 'ros2 node list' looks for the nodes anew and can miss one that the call before it saw.
   setsid ros2 launch openrosde_realsense_launch realsense_camera.launch.xml "${OPENROSDE_REALSENSE_TEST_ARGUMENTS[@]}" color_width:=640 color_height:=480 color_fps:=15 align_depth:=true < /dev/null > "${OPENROSDE_REALSENSE_LOG_FILE}" 2>&1 &
   OPENROSDE_REALSENSE_LAUNCH_PID=$!
+  OPENROSDE_REALSENSE_NODE_FOUND=false
   for OPENROSDE_REALSENSE_WAITED_SECONDS in $(seq 1 15); do
-    ros2 node list --no-daemon 2> /dev/null | grep -q -x -e "/test_camera" && break
+    if ros2 node list --no-daemon 2> /dev/null | grep -q -x -e "/test_camera"; then
+      OPENROSDE_REALSENSE_NODE_FOUND=true
+      break
+    fi
     sleep 1
   done
   OPENROSDE_REALSENSE_DRIVER_PID="$(pgrep -g "${OPENROSDE_REALSENSE_LAUNCH_PID}" -f "/realsense2_camera_node" | head -n 1)"
-  if ros2 node list --no-daemon 2> /dev/null | grep -q -x -e "/test_camera" && [ -n "${OPENROSDE_REALSENSE_DRIVER_PID}" ]; then
+  if [ "${OPENROSDE_REALSENSE_NODE_FOUND}" = "true" ] && [ -n "${OPENROSDE_REALSENSE_DRIVER_PID}" ]; then
     echo "The driver of the test camera runs as '/test_camera'."
     OPENROSDE_REALSENSE_PARAMETERS="$(tr '\0' '\n' < "/proc/${OPENROSDE_REALSENSE_DRIVER_PID}/cmdline" | grep -A 1 -x -e "--params-file" | grep -v -e "^--" | xargs cat)"
     for OPENROSDE_REALSENSE_PARAMETER in "camera_name: test_camera" "serial_no: _000000000000" "pointcloud.enable: true" "rgb_camera.color_profile: 640,480,15" "depth_module.depth_profile: 0,0,0" "align_depth.enable: true"; do
